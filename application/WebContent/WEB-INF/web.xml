@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         version="6.0">
+
+    <context-param>
+        <param-name>controller</param-name>
+        <param-value>com.sante.controller</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>repository</param-name>
+        <param-value>com.sante.repository</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>auth-session-attribute</param-name>
+        <param-value>utilisateurConnecte</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>role-session-attribute</param-name>
+        <param-value>rolesUtilisateur</param-value>
+    </context-param>
+
+    <listener>
+        <listener-class>com.sante.config.AppBootstrap</listener-class>
+    </listener>
+
+    <listener>
+        <listener-class>com.framework.listener.ApplicationListener</listener-class>
+    </listener>
+
+    <filter>
+        <filter-name>Requests</filter-name>
+        <filter-class>com.sante.web.RequestFilter</filter-class>
+    </filter>
+
+    <filter-mapping>
+        <filter-name>Requests</filter-name>
+        <url-pattern>/*</url-pattern>
+        <dispatcher>REQUEST</dispatcher>
+    </filter-mapping>
+
+    <servlet>
+        <servlet-name>FrontController</servlet-name>
+        <servlet-class>com.framework.FrontController</servlet-class>
+
+        <load-on-startup>1</load-on-startup>
+
+        <multipart-config>
+            <max-file-size>5242880</max-file-size>
+            <max-request-size>6291456</max-request-size>
+            <file-size-threshold>0</file-size-threshold>
+        </multipart-config>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>FrontController</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+
+    <session-config>
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
+    </session-config>
+
+</web-app>

@@ -1,0 +1,26 @@
+# Fichiers generes
+/build/
+*.class
+*.war
+
+# Configuration locale et secrets
+**/patient.properties
+.env
+.env.*
+
+# Copie du dossier application
+/applications/
+
+# Prochains sprints
+/php/
+/qr-generator/
+/scripts/generate-qr.bat
+/application/src/com/sante/web/QrImageServlet.java
+/lib/zxing-*.jar
+
+# Archives
+*.zip
+
+# Configuration des editeurs
+/.idea/
+/.vscode/

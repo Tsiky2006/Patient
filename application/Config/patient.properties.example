@@ -1,0 +1,19 @@
+db.url=jdbc:mysql://127.0.0.1:3306/sante?connectionTimeZone=UTC
+db.user=root
+db.password=REMPLACER_PAR_VOTRE_MOT_DE_PASSE
+
+api.url=http://localhost:8080/Patient/api/patients
+api.token=REMPLACER_PAR_UNE_CLE_PERSONNELLE
+
+assets.directory=C:/PatientAssets
+
+# Remplacer cette adresse par l'IPv4 de l'ordinateur.
+patient.base.url=http://192.168.1.10:8080/Patient/api/patient
+
+# URL publique du serveur PHP utilisee par php/generate-qr.php.
+# Lancer depuis php : php -S 0.0.0.0:8000 -t public public/router.php
+# Remplacer l'adresse IP par l'IPv4 de l'ordinateur sur le reseau du telephone.
+php.patient.base.url=http://192.168.1.10:8000/patient
+
+# Secret de signature des liens QR, au moins 32 caracteres.
+qr.secret=REMPLACER_PAR_UN_SECRET_ALEATOIRE_LONG
