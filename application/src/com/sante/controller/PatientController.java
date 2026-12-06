@@ -4,10 +4,13 @@ import com.framework.annotation.Autowired;
 import com.framework.annotation.Controller;
 import com.framework.annotation.Param;
 import com.framework.annotation.Url;
+import com.framework.annotation.WebApi;
 import com.framework.core.Model;
 
 import com.sante.model.Patient;
 import com.sante.service.PatientService;
+
+import java.util.List;
 
 @Controller
 public class PatientController {
@@ -67,7 +70,7 @@ public class PatientController {
     ) throws Exception {
         try {
             service.create(patient);
-            model.setAttribute("message", "Patient ajouté.");
+            model.setAttribute("message", "Patient ajoute.");
             return list(model);
         } catch (IllegalArgumentException e) {
             return invalid(patient, false, model, e);
@@ -81,7 +84,7 @@ public class PatientController {
     ) throws Exception {
         try {
             service.update(patient);
-            model.setAttribute("message", "Patient modifié.");
+            model.setAttribute("message", "Patient modifie.");
             return list(model);
         } catch (IllegalArgumentException e) {
             return invalid(patient, true, model, e);
@@ -95,11 +98,19 @@ public class PatientController {
     ) throws Exception {
         try {
             service.delete(id);
-            model.setAttribute("message", "Patient supprimé.");
+            model.setAttribute("message", "Patient supprime.");
             return list(model);
         } catch (IllegalArgumentException e) {
             return error(model, e.getMessage());
         }
+    }
+
+    // Sprint 2 : liste lue par le generateur autonome.
+    // RequestFilter exige la cle dans l'en-tete X-Api-Key.
+    @WebApi
+    @Url("/api/patients")
+    public List<Patient> getAll() throws Exception {
+        return service.findAll();
     }
 
     private String invalid(
