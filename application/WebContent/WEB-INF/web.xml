@@ -43,6 +43,16 @@
     </filter-mapping>
 
     <servlet>
+        <servlet-name>QrImage</servlet-name>
+        <servlet-class>com.sante.web.QrImageServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>QrImage</servlet-name>
+        <url-pattern>/assets/qrcode</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
         <servlet-name>FrontController</servlet-name>
         <servlet-class>com.framework.FrontController</servlet-class>
 

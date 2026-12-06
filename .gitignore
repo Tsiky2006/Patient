@@ -1,26 +1,40 @@
-# Fichiers generes
+# Compilation Java
 /build/
 *.class
 *.war
 
-# Configuration locale et secrets
+# Configuration privee
 **/patient.properties
 .env
 .env.*
+!.env.example
 
 # Copie du dossier application
 /applications/
 
-# Prochains sprints
-/php/
+# Dependances PHP reinstallees avec Composer
+/php/vendor/
+
+# Sprint 2 : generateur Java inutilise
 /qr-generator/
 /scripts/generate-qr.bat
-/application/src/com/sante/web/QrImageServlet.java
 /lib/zxing-*.jar
+
+# Sprint 2 prime : consultation PHP apres scan
+/php/public/
 
 # Archives
 *.zip
 
-# Configuration des editeurs
+# Editeurs
 /.idea/
 /.vscode/
+
+# Fichiers temporaires
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
+
+# Ancien pilote MySQL non utilise
+/lib/mysql-connector-j-26.10.0.jar
