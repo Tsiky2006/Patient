@@ -10,13 +10,13 @@
             (Patient) request.getAttribute("patient");
 %>
 
-<h1>Patient n° <%= patient.getId() %></h1>
+<h1>Patient n&deg; <%= patient.getId() %></h1>
 
 <dl>
     <dt>Nom</dt>
     <dd><%= Html.escape(patient.getNom()) %></dd>
 
-    <dt>Prénom</dt>
+    <dt>Pr&eacute;nom</dt>
     <dd><%= Html.escape(patient.getPrenom()) %></dd>
 
     <dt>Date de naissance</dt>
@@ -31,7 +31,7 @@
     <dt>Adresse</dt>
     <dd><%= Html.escape(patient.getAdresse()) %></dd>
 
-    <dt>Téléphone</dt>
+    <dt>T&eacute;l&eacute;phone</dt>
     <dd><%= Html.escape(patient.getTelephone()) %></dd>
 </dl>
 
@@ -49,15 +49,15 @@
      src="<%= request.getContextPath() %>/assets/qrcode?id=<%= patient.getId() %>">
 
 <p>
-    Scanne ce QR code avec ton téléphone pour ouvrir
-    les informations du patient en JSON.
+    Scanne ce QR code avec ton t&eacute;l&eacute;phone,
+    puis ouvre le lien pour consulter la fiche du patient.
 </p>
 
 <% } else { %>
 
 <p>
-    QR code pas encore généré.
-    Lance le programme autonome, puis actualise cette page.
+    QR code pas encore g&eacute;n&eacute;r&eacute;.
+    Lance le programme PHP autonome, puis actualise cette page.
 </p>
 
 <% } %>

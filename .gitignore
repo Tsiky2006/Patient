@@ -21,7 +21,7 @@
 /lib/zxing-*.jar
 
 # Sprint 2 prime : consultation PHP apres scan
-/php/public/
+
 
 # Archives
 *.zip

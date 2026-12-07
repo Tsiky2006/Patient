@@ -105,12 +105,20 @@ public class PatientController {
         }
     }
 
-    // Sprint 2 : liste lue par le generateur autonome.
-    // RequestFilter exige la cle dans l'en-tete X-Api-Key.
     @WebApi
     @Url("/api/patients")
     public List<Patient> getAll() throws Exception {
         return service.findAll();
+    }
+
+    // Route appelee par la fiche PHP apres le scan.
+    // RequestFilter verifie le jeton avant cet appel.
+    @WebApi
+    @Url("/api/patient")
+    public Patient getOne(
+            @Param("id") int id
+    ) throws Exception {
+        return service.findOrNull(id);
     }
 
     private String invalid(
